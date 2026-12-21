@@ -2,10 +2,19 @@
 
 My personal page: https://reaperuhc.github.io
 
-Plain HTML, CSS and JavaScript, with no build step. Open `index.html` to see it.
+Plain HTML, CSS and JavaScript, with no build step. To see it, run `python -m http.server` in this folder and open http://localhost:8000.
 
-- `index.html`: the content. One `<section class="project">` per project.
+- `index.html`: the home page. One `<section class="project">` per project.
+- `web-clue/`, `kairos/`, `chainlab/`: one page per project.
 - `style.css`: light and dark colours are at the top.
-- `script.js`: the Markov chain of the first screen.
+- `site.js`: the language and the videos, on every page.
+- `script.js`: the Markov chain of the home page.
+
+## Languages
+
+The pages are in French and English. Both texts are in the HTML, and `site.js` picks one from the last choice of the visitor or from the browser settings. Add `?lang=en` or `?lang=fr` to a link to choose for them.
+
+- Paragraphs are written twice, with `lang="fr"` and `lang="en"`.
+- Short texts are in French, with the English one in `data-en`. Image descriptions use `data-en-alt`.
 
 The font is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), under the SIL Open Font License (`fonts/OFL.txt`).

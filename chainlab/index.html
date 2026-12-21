@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="ChainLab, by Adrien Lombardin">ChainLab, par Adrien Lombardin</title>
+  <meta name="description" content="Une application de bureau qui dessine une chaîne de Markov et explique son comportement. C et GTK 3.">
+  <meta property="og:title" content="ChainLab">
+  <meta property="og:description" content="Une application de bureau qui dessine une chaîne de Markov et explique son comportement.">
+  <meta property="og:image" content="https://reaperuhc.github.io/images/chainlab.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site.js"></script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="chainlab">
+  <nav class="top"><a href="../">Adrien Lombardin</a><div class="languages"></div></nav>
+
+  <main class="page">
+    <header class="opening">
+      <h1>ChainLab</h1>
+      <div>
+        <p class="lead" lang="fr">Une chaîne de Markov est un système qui saute d'un état à l'autre avec des probabilités fixes, comme la météo d'un jour au suivant. ChainLab la dessine et explique où elle mène.</p>
+        <p class="lead" lang="en">A Markov chain is a system that jumps from state to state with fixed probabilities, like the weather from one day to the next. ChainLab draws it and explains where it leads.</p>
+        <p class="links"><a class="main" href="https://github.com/ReaperUHC/chainlab" data-en="See the code">Voir le code</a></p>
+        <p class="hint" data-en="A desktop app, tested on Windows. You build it from the code.">Une application de bureau, testée sous Windows, à compiler depuis le code.</p>
+      </div>
+    </header>
+
+    <figure class="film">
+      <video src="../videos/chainlab.mp4" poster="../images/chainlab.webp" width="1000" height="760" controls muted loop playsinline preload="metadata" aria-label="Un graphe de douze états, ses classes, le rapport et les statistiques" data-en-aria-label="A graph of twelve states, its classes, the report and the statistics"></video>
+      <figcaption data-en="Twelve states, then their classes, the report and the statistics.">Douze états, puis leurs classes, le rapport et les statistiques.</figcaption>
+    </figure>
+
+    <dl class="facts">
+      <div><dt data-en="My part">Mon rôle</dt><dd data-en="Algorithms, graphical interface and tests.">Algorithmes, interface graphique et tests.</dd></div>
+      <div><dt data-en="Built with">Outils</dt><dd data-en="C, GTK 3, Python for the tests">C, GTK 3, Python pour les tests</dd></div>
+      <div><dt data-en="Context">Contexte</dt><dd data-en="Started in 2025 as a C project at EFREI, then taken further.">Commencé en 2025 comme projet de C à l'EFREI, puis repris.</dd></div>
+    </dl>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="Where does it end up?">Où finit le système ?</h2>
+        <p lang="fr">ChainLab regroupe les états qui peuvent tous se rejoindre. Ces groupes s'appellent des classes, et l'algorithme de Tarjan les trouve en un seul parcours du graphe.</p>
+        <p lang="en">ChainLab groups the states that can all reach each other. These groups are called classes, and Tarjan's algorithm finds them in a single pass over the graph.</p>
+        <p lang="fr">On voit alors les états que le système quittera pour toujours, en jaune, et ceux où il finira, en vert ou en rouge.</p>
+        <p lang="en">You can then see the states the system will leave for good, in yellow, and those where it will end up, in green or red.</p>
+      </div>
+      <img src="../images/chainlab-classes.webp" width="1000" height="760" loading="lazy" alt="Les huit classes du graphe, du départ vers l'arrivée" data-en-alt="The eight classes of the graph, from start to end">
+    </section>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="At what rhythm does it return?">À quel rythme revient-il ?</h2>
+        <p lang="fr">Certaines classes ont une période. Avec une période de 3, le système ne peut revenir à son point de départ qu'après 3, 6, 9 étapes, et ainsi de suite.</p>
+        <p lang="en">Some classes have a period. With a period of 3, the system can only return to its starting point after 3, 6, 9 steps, and so on.</p>
+        <p lang="fr">Le rapport donne cette période et les propriétés de la chaîne entière.</p>
+        <p lang="en">The report gives this period and the properties of the whole chain.</p>
+      </div>
+      <img src="../images/chainlab-report.webp" width="1000" height="760" loading="lazy" alt="Le rapport : les classes, leur type et leur période" data-en-alt="The report: the classes, their type and their period">
+    </section>
+
+    <section class="part words">
+      <h2 data-en="The hard part: finding out it was wrong">Le plus dur : découvrir que c'était faux</h2>
+      <div class="text">
+        <p lang="fr">La première version donnait des résultats crédibles. Mais comment savoir s'ils étaient justes sur n'importe quel graphe ?</p>
+        <p lang="en">The first version gave believable results. But how could anyone tell if they were right on any graph?</p>
+        <p lang="fr">Un second programme, en Python, calcule les mêmes réponses d'une façon plus lente et plus simple. On tire des graphes au hasard, puis on compare. Ce programme de référence s'appelle un oracle de test.</p>
+        <p lang="en">A second program, in Python, computes the same answers in a slower and simpler way. Graphs are drawn at random, then the results are compared. Such a reference program is called a test oracle.</p>
+        <p lang="fr">Sur 315 graphes, la période était fausse 50 fois, et le diagramme des classes 12 fois. L'ancien calcul listait les chemins de retour. Le nouveau mesure la distance de chaque état, puis prend un plus grand commun diviseur sur les flèches.</p>
+        <p lang="en">On 315 graphs, the period was wrong 50 times, and the class diagram 12 times. The old method listed the return paths. The new one measures the distance of each state, then takes a greatest common divisor over the arrows.</p>
+        <p lang="fr">Aujourd'hui, les deux programmes sont d'accord sur les 405 graphes de test.</p>
+        <p lang="en">Today, both programs agree on all 405 test graphs.</p>
+      </div>
+    </section>
+  </main>
+
+  <a class="next web-clue" href="../web-clue/"><span data-en="Next project">Projet suivant</span><strong>Web Clue</strong></a>
+</body>
+</html>

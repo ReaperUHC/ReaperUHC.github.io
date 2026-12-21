@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Kairos, by Adrien Lombardin">Kairos, par Adrien Lombardin</title>
+  <meta name="description" content="Une application qui décide quoi réviser aujourd'hui, à partir de vos dossiers de cours. SvelteKit, TypeScript et SQLite.">
+  <meta property="og:title" content="Kairos">
+  <meta property="og:description" content="Une application qui décide quoi réviser aujourd'hui, à partir de vos dossiers de cours.">
+  <meta property="og:image" content="https://reaperuhc.github.io/images/kairos.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site.js"></script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="kairos">
+  <nav class="top"><a href="../">Adrien Lombardin</a><div class="languages"></div></nav>
+
+  <main class="page">
+    <header class="opening">
+      <h1>Kairos</h1>
+      <div>
+        <p class="lead" lang="fr">Mes cours étaient éparpillés dans des dizaines de dossiers, et je révisais toujours ce que je savais déjà. Kairos lit ces dossiers et décide quoi réviser aujourd'hui.</p>
+        <p class="lead" lang="en">My notes were spread over dozens of folders, and I always reviewed what I already knew. Kairos reads those folders and decides what to study today.</p>
+        <p class="links"><a class="main" href="https://github.com/ReaperUHC/kairos#try-it" data-en="Try the demo">Essayer la démo</a> <a href="https://github.com/ReaperUHC/kairos" data-en="See the code">Voir le code</a></p>
+        <p class="hint" data-en="The demo runs on your computer and starts with two commands. The interface is in French.">La démo tourne sur votre ordinateur et se lance en deux commandes.</p>
+      </div>
+    </header>
+
+    <figure class="film">
+      <video src="../videos/kairos.mp4" poster="../images/kairos.webp" width="1280" height="800" controls muted loop playsinline preload="metadata" aria-label="Le programme du jour, trois questions de mathématiques, puis les notions et les statistiques" data-en-aria-label="Today's programme, three maths questions, then the notions and the statistics"></video>
+      <figcaption data-en="The day's programme, three questions, and the levels that move. The high-school courses are invented.">Le programme du jour, trois questions, et les niveaux qui bougent. Les cours de lycée sont inventés.</figcaption>
+    </figure>
+
+    <dl class="facts">
+      <div><dt data-en="My part">Mon rôle</dt><dd data-en="Personal project, made alone.">Projet personnel, fait seul.</dd></div>
+      <div><dt data-en="Built with">Outils</dt><dd>SvelteKit, TypeScript, SQLite</dd></div>
+      <div><dt data-en="Context">Contexte</dt><dd data-en="Started in 2026 for my own revision.">Commencé en 2026 pour mes propres révisions.</dd></div>
+    </dl>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="Questions that adapt">Des questions qui s'adaptent</h2>
+        <p lang="fr">Une notion nouvelle passe par des choix multiples. Quand elle devient solide, les questions sont ouvertes.</p>
+        <p lang="en">A new notion starts with multiple choice. Once it is solid, the questions become open.</p>
+        <p lang="fr">Chaque erreur rejoint un carnet, où je peux noter ce que j'en retiens.</p>
+        <p lang="en">Every mistake goes into a notebook, where I can write what I learned from it.</p>
+      </div>
+      <img src="../images/kairos-quiz.webp" width="960" height="600" loading="lazy" alt="Une mauvaise réponse, corrigée avec une explication" data-en-alt="A wrong answer, corrected with an explanation">
+    </section>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="Files stay in charge">Les fichiers d'abord</h2>
+        <p lang="fr">Il n'y a ni compte ni cloud. Les niveaux sont écrits dans un fichier Markdown par matière, que je peux ouvrir et corriger à la main.</p>
+        <p lang="en">There is no account and no cloud. Levels are written in one Markdown file per subject, which I can open and correct by hand.</p>
+        <p lang="fr">L'application ne réécrit que les lignes qu'elle modifie, sans toucher à mes notes.</p>
+        <p lang="en">The app only rewrites the lines it changes, and leaves my notes alone.</p>
+      </div>
+      <img src="../images/kairos-subject.webp" width="1280" height="800" loading="lazy" alt="Les notions de mathématiques, avec leur niveau et leur prochaine révision" data-en-alt="The maths notions, with their level and next review">
+    </section>
+
+    <section class="part words">
+      <h2 data-en="The hard part: a plan that survives a day off">Le plus dur : un planning qui survit à un jour sauté</h2>
+      <div class="text">
+        <p lang="fr">Revoir une notion juste avant de l'oublier s'appelle la répétition espacée. Chaque notion a un niveau, et plus il monte, plus la révision suivante est lointaine.</p>
+        <p lang="en">Reviewing a notion just before you forget it is called spaced repetition. Each notion has a level, and the higher it is, the later the next review.</p>
+        <table>
+          <tr><th scope="row" data-en="Level">Niveau</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+          <tr><th scope="row" data-en="Next review, in days">Prochaine révision, en jours</th><td>0</td><td>1</td><td>3</td><td>7</td><td>14</td><td>30</td></tr>
+        </table>
+        <p lang="fr">Ce calcul ignore deux choses : l'examen a une date, et il m'arrive de ne rien faire. Kairos ramène donc chaque révision avant l'examen, garde les deux derniers jours pour tout mélanger, et recalcule le planning au lieu d'empiler le retard.</p>
+        <p lang="en">This rule ignores two things: the exam has a date, and some days I do nothing. So Kairos brings every review back before the exam, keeps the last two days for mixed practice, and recomputes the plan instead of piling up the delay.</p>
+        <p lang="fr">Ces règles sont dans un code à part, sans fichier ni base de données. Il se teste seul, donc je n'attends pas trente jours pour vérifier un délai.</p>
+        <p lang="en">These rules live in separate code, with no file or database. It can be tested on its own, so I do not have to wait thirty days to check a delay.</p>
+      </div>
+    </section>
+
+    <div class="pair">
+      <figure><img src="../images/kairos-sheet.webp" width="1280" height="800" loading="lazy" alt="Une fiche de révision d'analyse" data-en-alt="A revision sheet about calculus"><figcaption data-en="A revision sheet, in the built-in reader">Une fiche, dans le lecteur intégré</figcaption></figure>
+      <figure><img src="../images/kairos-stats.webp" width="1280" height="800" loading="lazy" alt="Les statistiques de révision" data-en-alt="The revision statistics"><figcaption data-en="The statistics">Les statistiques</figcaption></figure>
+    </div>
+  </main>
+
+  <a class="next chainlab" href="../chainlab/"><span data-en="Next project">Projet suivant</span><strong>ChainLab</strong></a>
+</body>
+</html>

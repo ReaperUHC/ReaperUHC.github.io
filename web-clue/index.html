@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Web Clue, by Adrien Lombardin">Web Clue, par Adrien Lombardin</title>
+  <meta name="description" content="Un jeu d'enquête en ligne pour 2 à 10 joueurs, à bord d'un bateau pirate. Vue, Express, WebSocket et MySQL.">
+  <meta property="og:title" content="Web Clue">
+  <meta property="og:description" content="Un jeu d'enquête en ligne pour 2 à 10 joueurs, à bord d'un bateau pirate.">
+  <meta property="og:image" content="https://reaperuhc.github.io/images/web-clue.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site.js"></script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="web-clue">
+  <nav class="top"><a href="../">Adrien Lombardin</a><div class="languages"></div></nav>
+
+  <main class="page">
+    <header class="opening">
+      <h1>Web Clue</h1>
+      <div>
+        <p class="lead" lang="fr">Un traître se cache à bord d'un bateau pirate. Lancez les dés, fouillez les cabines, interrogez l'équipage, puis nommez le coupable, l'arme et la pièce.</p>
+        <p class="lead" lang="en">A traitor is hiding aboard a pirate ship. Roll the dice, search the cabins, question the crew, then name the culprit, the weapon and the room.</p>
+        <p class="links"><a class="main" href="https://web-clue.onrender.com" data-en="Play">Jouer</a> <a href="https://github.com/ReaperUHC/web-clue-game" data-en="See the code">Voir le code</a></p>
+        <p class="hint" data-en="The first load can take a minute.">Le premier chargement peut prendre une minute.</p>
+      </div>
+    </header>
+
+    <figure class="film">
+      <video src="../videos/web-clue.mp4" poster="../images/web-clue-move.webp" width="1440" height="900" controls muted loop playsinline preload="metadata" aria-label="Un tour de jeu : les dés, le déplacement, l'hypothèse et la carte montrée en secret" data-en-aria-label="One turn: the dice, the move, the hypothesis and the card shown in secret"></video>
+      <figcaption data-en="One turn against three bots, from the dice to the card shown in secret.">Un tour contre trois bots, des dés à la carte montrée en secret.</figcaption>
+    </figure>
+
+    <dl class="facts">
+      <div><dt data-en="My part">Mon rôle</dt><dd data-en="Database, server, online play and visual design. Jérémy Morfin made the rules page and the game engine.">Base de données, serveur, jeu en ligne et habillage. Jérémy Morfin a fait la page des règles et le moteur de jeu.</dd></div>
+      <div><dt data-en="Built with">Outils</dt><dd>Vue 3, Express, WebSocket, MySQL, Docker</dd></div>
+      <div><dt data-en="Context">Contexte</dt><dd data-en="Started as a web programming project at EFREI in 2026.">Commencé comme projet de programmation web à l'EFREI, en 2026.</dd></div>
+    </dl>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="Alone or with friends">Seul ou entre amis</h2>
+        <p lang="fr">On ouvre une table et on partage un code de six lettres. Chacun joue sur son écran, et tous voient le même plateau en direct.</p>
+        <p lang="en">Open a table and share a six-letter code. Everyone plays on their own screen, and they all see the same board live.</p>
+        <p lang="fr">S'il manque du monde, des bots prennent les places vides. Ils suivent les mêmes règles que les joueurs : le serveur vérifie leurs coups de la même façon.</p>
+        <p lang="en">If you are short of players, bots take the empty seats. They follow the same rules as everyone: the server checks their moves in the same way.</p>
+      </div>
+      <img src="../images/web-clue-lobby.webp" width="1440" height="900" loading="lazy" alt="La salle d'attente : un joueur et trois bots, chacun avec son personnage" data-en-alt="The waiting room: one player and three bots, each with a character">
+    </section>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="A server that keeps secrets">Un serveur qui garde les secrets</h2>
+        <p lang="fr">Dans un jeu d'enquête, si toutes les cartes étaient envoyées au navigateur, il suffirait d'ouvrir ses outils pour tricher.</p>
+        <p lang="en">In a deduction game, if every card were sent to the browser, opening its developer tools would be enough to cheat.</p>
+        <p lang="fr">Ici, le serveur annonce seulement que la partie a changé. Chaque joueur demande alors sa propre vue, sans les cartes des autres ni la solution.</p>
+        <p lang="en">Here, the server only announces that the game has changed. Each player then asks for their own view, without the other hands or the solution.</p>
+      </div>
+      <img src="../images/web-clue-card.webp" width="1440" height="900" loading="lazy" alt="Une carte montrée à un seul joueur" data-en-alt="A card shown to a single player">
+    </section>
+
+    <section class="part words">
+      <h2 data-en="The hard part: two moves at the same time">Le plus dur : deux coups en même temps</h2>
+      <div class="text">
+        <p lang="fr">Deux requêtes peuvent arriver presque ensemble. Chacune lit la partie, la modifie, puis l'enregistre : la seconde risque d'effacer le travail de la première.</p>
+        <p lang="en">Two requests can arrive almost together. Each one reads the game, changes it and saves it, so the second may erase the work of the first.</p>
+        <p lang="fr">Chaque état de la partie porte donc un numéro de version. L'enregistrement n'est accepté que si ce numéro n'a pas bougé depuis la lecture. Sinon, le serveur relit la partie et recommence.</p>
+        <p lang="en">So each state of the game has a version number. A save is only accepted if that number has not moved since the state was read. Otherwise the server reads the game again and retries.</p>
+        <p lang="fr">Cette méthode s'appelle le verrouillage optimiste. Elle ne bloque personne, et les conflits sont rares dans un jeu au tour par tour.</p>
+        <p lang="en">This is called optimistic locking. It blocks nobody, and conflicts are rare in a turn-based game.</p>
+      </div>
+    </section>
+
+    <p class="legal" data-en="A free, unofficial fan project. The characters are inspired by One Piece and the rules by Cluedo. It is not affiliated with their rights holders.">Un projet de fan gratuit et non officiel. Les personnages s'inspirent de One Piece et les règles du Cluedo. Il n'est pas affilié à leurs ayants droit.</p>
+  </main>
+
+  <a class="next kairos" href="../kairos/"><span data-en="Next project">Projet suivant</span><strong>Kairos</strong></a>
+</body>
+</html>
