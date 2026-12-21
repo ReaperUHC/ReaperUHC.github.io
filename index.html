@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adrien Lombardin, étudiant ingénieur en informatique</title>
+  <meta name="description" content="Trois projets à regarder : un jeu d'enquête en ligne, une application de révision et un analyseur de chaînes de Markov.">
+  <meta property="og:title" content="Adrien Lombardin">
+  <meta property="og:description" content="Un jeu d'enquête en ligne, une application de révision et un analyseur de chaînes de Markov.">
+  <meta property="og:image" content="https://reaperuhc.github.io/images/web-clue.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="intro">
+      <h1>Adrien Lombardin</h1>
+      <p>Étudiant ingénieur en informatique à l'EFREI, en troisième année. Je crée des applications web, des outils et des jeux.</p>
+      <p class="links"><a href="https://github.com/ReaperUHC">Mon GitHub</a></p>
+    </div>
+
+    <figure class="chain">
+      <!-- The numbers are the probabilities used by script.js -->
+      <svg viewBox="0 0 440 340" role="group" aria-label="Trois projets reliés par des flèches">
+        <defs>
+          <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker>
+        </defs>
+        <g class="arrows">
+          <path id="web-clue-kairos" d="M176 108 Q128 154 112 212"/>
+          <path id="kairos-web-clue" d="M136 222 Q158 164 198 122"/>
+          <path id="web-clue-chainlab" d="M264 108 Q312 154 328 212"/>
+          <path id="chainlab-web-clue" d="M304 222 Q282 164 242 122"/>
+          <path id="kairos-chainlab" d="M152 282 Q220 304 286 284"/>
+          <path id="chainlab-kairos" d="M288 254 Q220 234 154 252"/>
+        </g>
+        <g class="odds" aria-hidden="true">
+          <text x="122" y="150">0,5</text>
+          <text x="184" y="182">0,6</text>
+          <text x="318" y="150">0,5</text>
+          <text x="256" y="182">0,7</text>
+          <text x="220" y="313">0,4</text>
+          <text x="220" y="234">0,3</text>
+        </g>
+        <a href="#web-clue" class="state web-clue"><circle cx="220" cy="72" r="52"/><text x="220" y="77">Web Clue</text></a>
+        <a href="#kairos" class="state kairos"><circle cx="98" cy="266" r="52"/><text x="98" y="271">Kairos</text></a>
+        <a href="#chainlab" class="state chainlab"><circle cx="342" cy="266" r="52"/><text x="342" y="271">ChainLab</text></a>
+        <circle id="token" class="token" r="7" cx="220" cy="42"/>
+      </svg>
+      <figcaption>Une chaîne de Markov choisit le prochain projet à regarder. Vous pouvez aussi cliquer.</figcaption>
+    </figure>
+  </header>
+
+  <main>
+    <section class="project web-clue" id="web-clue">
+      <div class="text">
+        <h2>Web Clue</h2>
+        <p>Un jeu d'enquête en ligne pour 2 à 10 joueurs, à bord d'un bateau pirate. Des bots prennent les places vides : on peut jouer seul.</p>
+        <p>Le serveur arbitre chaque coup. Votre navigateur ne reçoit jamais les cartes des autres, ni la solution avant la fin.</p>
+        <p class="note">Fait à deux avec Jérémy Morfin. Je me suis occupé de la base de données, du serveur, du jeu en ligne et de l'habillage.</p>
+        <p class="tech">Vue 3, Express, WebSocket, MySQL</p>
+        <p class="links"><a class="main" href="https://web-clue.onrender.com">Jouer</a> <a href="https://github.com/ReaperUHC/web-clue-game">Voir le code</a></p>
+        <p class="hint">Le premier chargement peut prendre une minute.</p>
+      </div>
+      <img src="images/web-clue.webp" width="1440" height="900" alt="Une partie de Web Clue : les trois ponts du bateau, les dés et les cartes en main">
+    </section>
+
+    <section class="project kairos" id="kairos">
+      <div class="text">
+        <h2>Kairos</h2>
+        <p>Une application qui décide quoi réviser aujourd'hui. Elle lit mes dossiers de cours, m'interroge, et revient sur chaque notion juste avant que je l'oublie.</p>
+        <p>Si je saute un jour, le planning se recalcule jusqu'à l'examen au lieu de s'accumuler.</p>
+        <p class="note">Projet personnel. Les données restent sur l'ordinateur. Une démo avec des cours de lycée se lance en deux commandes.</p>
+        <p class="tech">SvelteKit, TypeScript, SQLite</p>
+        <p class="links"><a class="main" href="https://github.com/ReaperUHC/kairos#try-it">Essayer la démo</a> <a href="https://github.com/ReaperUHC/kairos">Voir le code</a></p>
+      </div>
+      <img src="images/kairos.webp" width="1280" height="800" loading="lazy" alt="L'accueil de Kairos : programme du jour, examens à venir et points faibles">
+    </section>
+
+    <section class="project chainlab" id="chainlab">
+      <div class="text">
+        <h2>ChainLab</h2>
+        <p>Une application de bureau qui dessine une chaîne de Markov et explique son comportement : où le système peut rester bloqué, et à quel rythme il revient.</p>
+        <p>Un second programme, en Python, vérifie ses résultats sur 405 graphes. Il a révélé deux bugs dans ma première version.</p>
+        <p class="note">Commencé comme projet de C à l'EFREI, puis repris avec une interface graphique.</p>
+        <p class="tech">C, GTK 3, Python pour les tests</p>
+        <p class="links"><a class="main" href="https://github.com/ReaperUHC/chainlab">Voir le projet</a></p>
+      </div>
+      <img src="images/chainlab.webp" width="1000" height="760" loading="lazy" alt="ChainLab : douze états colorés selon leur type et reliés par des flèches">
+    </section>
+  </main>
+
+  <footer>
+    <p>Adrien Lombardin, 2026. <a href="https://github.com/ReaperUHC/ReaperUHC.github.io">Code de cette page</a></p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
