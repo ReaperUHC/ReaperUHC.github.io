@@ -10,6 +10,8 @@ Plain HTML, CSS and JavaScript, with no build step. To see it, run `python -m ht
 - `site.js`: the language and the videos, on every page.
 - `script.js`: the Markov chain of the home page.
 
+Each project has an icon, `images/icon-<project>.svg`, also used for its browser tab.
+
 ## Languages
 
 The pages are in French and English. Both texts are in the HTML, and `site.js` picks one from the last choice of the visitor or from the browser settings. Add `?lang=en` or `?lang=fr` to a link to choose for them.

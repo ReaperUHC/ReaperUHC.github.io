@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Two states of a Markov chain, in the colours of the app, and the arrows between them -->
+  <rect width="512" height="512" rx="116" fill="#1c2b2a"/>
+  <g fill="none" stroke="#eef5ef" stroke-width="22" stroke-linecap="round">
+    <path d="M180 142C262 88 366 128 384 226"/>
+    <path d="M332 370C250 424 146 384 128 286"/>
+  </g>
+  <path d="m388 266-36-50 66-12zM124 246l36 50-66 12z" fill="#eef5ef"/>
+  <circle cx="150" cy="172" r="70" fill="#f5d565"/>
+  <circle cx="362" cy="340" r="70" fill="#7dd08a"/>
+</svg>

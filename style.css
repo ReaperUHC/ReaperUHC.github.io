@@ -90,6 +90,7 @@ marker path { fill: var(--soft); }
 figcaption { margin-top: 12px; color: var(--soft); font-size: 1rem; text-align: center; text-wrap: balance; }
 
 /* Projects */
+.icon { display: inline-block; width: 1.15em; height: 1.15em; margin-right: 0.32em; vertical-align: -0.22em; }
 main { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(88px, 12vw, 152px); padding: 40px 0 clamp(88px, 12vw, 152px); }
 .project {
   display: grid;
@@ -101,7 +102,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(88px, 12
 .text { display: grid; gap: 18px; }
 .project h2 { padding-bottom: 14px; border-bottom: 8px solid var(--colour); justify-self: start; }
 .project h2 a { text-decoration: none; }
-.project img, .part img, .pair img, video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.project > a img, .part img, .pair img, video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
 .note, .hint, .tech { color: var(--soft); font-size: 1rem; }
 .tech { color: var(--ink); font-weight: 600; }
 .hint { margin-top: -8px; }
@@ -116,7 +117,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(88px, 12
 .page { gap: clamp(64px, 8vw, 112px); padding-top: clamp(24px, 4vw, 56px); }
 .opening, .part { display: grid; align-items: center; gap: clamp(28px, 5vw, 72px); }
 .opening { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.opening h1 { justify-self: start; padding-bottom: 18px; border-bottom: 12px solid var(--colour); }
+.opening h1 { font-size: clamp(3rem, 5.6vw, 5rem); white-space: nowrap; justify-self: start; padding-bottom: 18px; border-bottom: 12px solid var(--colour); }
 .opening > div { display: grid; gap: 20px; }
 .lead { font-size: 1.35rem; line-height: 1.45; }
 .film { margin: 0 auto; width: 100%; }

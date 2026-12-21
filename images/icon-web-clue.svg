@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The flag of the game, and a magnifying glass as the eye of the skull -->
+  <rect width="512" height="512" rx="116" fill="#0d2238"/>
+  <path d="M116 0h280v432l-140-76-140 76z" fill="#b3282d"/>
+  <path d="M116 0h280v18H116z" fill="#e3a92f"/>
+  <path d="M256 84c-68 0-112 46-112 104 0 38 18 62 42 76v32c0 10 8 18 18 18h104c10 0 18-8 18-18v-32c24-14 42-38 42-76 0-58-44-104-112-104z" fill="#f6ead0"/>
+  <circle cx="211" cy="194" r="27" fill="#0d2238"/>
+  <circle cx="303" cy="194" r="35" fill="#0d2238" stroke="#e3a92f" stroke-width="15"/>
+  <path d="m333 226 58 62" stroke="#e3a92f" stroke-width="24" stroke-linecap="round"/>
+  <path d="m252 232-14 26h28z" fill="#0d2238"/>
+  <path d="M233 284v30M256 284v30M279 284v30" stroke="#0d2238" stroke-width="9"/>
+</svg>
