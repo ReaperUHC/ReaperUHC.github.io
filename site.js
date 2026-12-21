@@ -52,8 +52,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   translate();
 
-  // The videos have no sound. They wait for a click if the visitor asked for less motion.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (const video of document.querySelectorAll('video')) video.play().catch(() => {});
-  }
+  // The videos have no sound, and only play while they are on screen.
+  // They wait for a click if the visitor asked for less motion.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const watcher = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    }
+  }, { threshold: 0.3 });
+  for (const video of document.querySelectorAll('video')) watcher.observe(video);
 });

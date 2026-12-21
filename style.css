@@ -14,6 +14,7 @@
   --gold: #e3a92f;
   --blue: #6e9df2;
   --green: #6cc083;
+  --red: #e58a72;
   --on-colour: #17203a;
 }
 
@@ -29,6 +30,7 @@
 .web-clue { --colour: var(--gold); }
 .kairos { --colour: var(--blue); }
 .chainlab { --colour: var(--green); }
+.last-breath { --colour: var(--red); }
 
 * { box-sizing: border-box; }
 
@@ -113,6 +115,10 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(88px, 12
 .links a:hover { text-decoration-thickness: 3px; }
 .links a.main { padding: 10px 22px; border-radius: 8px; background: var(--colour); color: var(--on-colour); text-decoration: none; }
 .links a.main:hover { box-shadow: 0 0 0 3px var(--ink); }
+
+/* A longer name than the others */
+.project.last-breath h2 { font-size: clamp(1.9rem, 3.2vw, 2.9rem); white-space: nowrap; }
+.last-breath .opening h1 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
 
 /* Page of a project */
 .page { gap: clamp(64px, 8vw, 112px); padding-top: clamp(24px, 4vw, 56px); }

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="The Last Breath, by Adrien Lombardin">The Last Breath, par Adrien Lombardin</title>
+  <meta name="description" content="Un jeu narratif contre l'addiction et l'isolement, en vidéos. Godot, GDScript et shaders.">
+  <meta property="og:title" content="The Last Breath">
+  <meta property="og:description" content="Un jeu narratif contre l'addiction et l'isolement, en vidéos.">
+  <meta property="og:image" content="https://reaperuhc.github.io/images/last-breath.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../images/icon-last-breath.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site.js?v=4"></script>
+  <link rel="stylesheet" href="../style.css?v=4">
+</head>
+<body class="last-breath">
+  <nav class="top"><a href="../">Adrien Lombardin</a><div class="languages"></div></nav>
+
+  <main class="page">
+    <header class="opening">
+      <h1><img class="icon" src="../images/icon-last-breath.svg" width="512" height="512" alt="">The Last Breath</h1>
+      <div>
+        <p class="lead" lang="fr">Un jeu contre l'addiction, vu de l'intérieur. Un fumeur enfermé dans sa chambre répète les mêmes gestes et ignore les appels, jusqu'au coma. Puis il se réveille, et tout recommence.</p>
+        <p class="lead" lang="en">A game against addiction, seen from the inside. A smoker locked in a room repeats the same gestures and ignores the calls, until the coma. Then he wakes up, and it all starts again.</p>
+        <p class="links"><a class="main" href="https://www.linkedin.com/in/adrien-lombardin/" data-en="Ask for a demo">Demander une démo</a></p>
+        <p class="hint" data-en="The game is not released yet. I show it, and its code, on request.">Le jeu n'est pas encore sorti. Je le montre, avec son code, sur demande.</p>
+      </div>
+    </header>
+
+    <figure class="film">
+      <video src="../videos/last-breath.mp4" poster="../images/last-breath.webp" width="1280" height="720" controls muted loop playsinline preload="metadata" aria-label="La pièce au début, puis remplie de machines, le coma et l'arbre des organes" data-en-aria-label="The room at the start, then full of machines, the coma and the skill tree"></video>
+      <figcaption data-en="From the first cigarette to the coma. This is a shortened run: a real one lasts 5 to 15 minutes.">De la première cigarette au coma. La partie est raccourcie : une vraie dure de 5 à 15 minutes.</figcaption>
+    </figure>
+
+    <dl class="facts">
+      <div><dt data-en="My part">Mon rôle</dt><dd data-en="Personal project, made alone.">Projet personnel, fait seul.</dd></div>
+      <div><dt data-en="Built with">Outils</dt><dd>Godot 4, GDScript, GLSL, WebAssembly</dd></div>
+      <div><dt data-en="Context">Contexte</dt><dd data-en="Made in 2026. Part of a series of games about the seven deadly sins: this one is sloth.">Créé en 2026. Fait partie d'une série de jeux sur les sept péchés capitaux : ici, la paresse.</dd></div>
+    </dl>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="Five gestures for a cigarette">Cinq gestes pour une cigarette</h2>
+        <p lang="fr">Au début, tout se fait à la main : mettre le tabac, poser le filtre, rouler, lécher, fermer. Trop serrée, la feuille craque.</p>
+        <p lang="en">At first, everything is done by hand: add the tobacco, place the filter, roll, lick, close. Too tight, and the paper tears.</p>
+        <p lang="fr">Ensuite, les paquets, les briquets et les machines enlèvent ces gestes un par un. Le personnage devient paresseux en même temps que le joueur.</p>
+        <p lang="en">Then packs, lighters and machines remove these gestures one by one. The character becomes lazy at the same time as the player.</p>
+      </div>
+      <video src="../videos/last-breath-rolling.mp4" poster="../images/last-breath-rolling.webp" width="960" height="540" controls muted loop playsinline preload="none" aria-label="Une cigarette roulée à la main, en cinq gestes" data-en-aria-label="A cigarette rolled by hand, in five gestures"></video>
+    </section>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="Being alone pays">S'isoler rapporte</h2>
+        <p lang="fr">Un proche appelle, quelqu'un frappe à la porte. Ignorer l'appel double les gains, et verrouiller aussi.</p>
+        <p lang="en">Someone close calls, someone knocks at the door. Ignoring the call doubles the income, and so does locking the door.</p>
+        <p lang="fr">Le jeu ne fait pas la morale : ce sont ses règles qui montrent comment on s'enferme.</p>
+        <p lang="en">The game does not lecture: its rules show how people shut themselves away.</p>
+      </div>
+      <video src="../videos/last-breath-calls.mp4" poster="../images/last-breath-calls.webp" width="960" height="540" controls muted loop playsinline preload="none" aria-label="Un appel ignoré, puis la porte verrouillée" data-en-aria-label="A call ignored, then the door locked"></video>
+    </section>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="The room fills up">La pièce se remplit</h2>
+        <p lang="fr">Dix sortes de machines produisent toutes seules, et chacune abîme un organe, même quand le joueur ne fait rien.</p>
+        <p lang="en">Ten kinds of machines work on their own, and each one damages an organ, even when the player does nothing.</p>
+        <p lang="fr">La table, les murs et la lumière changent avec les achats. Le cœur, en haut à gauche, suit.</p>
+        <p lang="en">The table, the walls and the light change with the purchases. The heart, at the top left, follows.</p>
+      </div>
+      <video src="../videos/last-breath-machines.mp4" poster="../images/last-breath-machines.webp" width="960" height="540" controls muted loop playsinline preload="none" aria-label="La pièce se remplit de machines pendant que le compteur monte" data-en-aria-label="The room fills with machines while the counter climbs"></video>
+    </section>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="A tree of scars">Un arbre de séquelles</h2>
+        <p lang="fr">Le coma n'est jamais un choix. Il laisse des cicatrices, qui achètent des séquelles sur un dossier d'hôpital.</p>
+        <p lang="en">The coma is never a choice. It leaves scars, which buy after-effects on a hospital file.</p>
+        <p lang="fr">Elles rendent la partie suivante plus facile, et le corps plus fragile. Certains réveils révèlent aussi un morceau de la soirée où tout a basculé.</p>
+        <p lang="en">They make the next run easier, and the body weaker. Some awakenings also reveal a piece of the evening when everything went wrong.</p>
+      </div>
+      <video src="../videos/last-breath-skills.mp4" poster="../images/last-breath-skills.webp" width="960" height="540" controls muted loop playsinline preload="none" aria-label="Des séquelles choisies sur le dossier d'hôpital, puis le réveil" data-en-aria-label="After-effects chosen on the hospital file, then the awakening"></video>
+    </section>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="Everything is made by code">Tout est fabriqué par code</h2>
+        <p lang="fr">Les objets en 3D, les textures, les dessins et les sons sont générés par le programme. Le jeu ne contient aucune image ni aucun son enregistré.</p>
+        <p lang="en">The 3D objects, textures, drawings and sounds are generated by the program. The game contains no image and no recorded sound.</p>
+        <p lang="fr">Un filtre redessine ensuite la pièce avec 27 couleurs. Quand aucune ne convient, il en mélange deux avec des points, comme les vieilles consoles : c'est le tramage.</p>
+        <p lang="en">A filter then redraws the room with 27 colours. When none of them fits, it mixes two with dots, like old consoles did: this is called dithering.</p>
+      </div>
+      <img src="../images/last-breath-trip.webp" width="1280" height="720" loading="lazy" alt="La pièce se tord pendant une hallucination" data-en-alt="The room bends during a hallucination">
+    </section>
+
+    <section class="part words">
+      <h2 data-en="Players that do not exist">Des joueurs qui n'existent pas</h2>
+      <div class="text">
+        <p lang="fr">Les règles sont séparées de l'affichage. Un programme peut donc jouer une partie entière en quelques secondes, sans fenêtre.</p>
+        <p lang="en">The rules are separate from the display. A program can therefore play a whole game in seconds, without a window.</p>
+        <p lang="fr">Ces joueurs simulés mesurent la durée des parties et vérifient qu'aucun achat n'est toujours le meilleur. C'est ainsi que j'équilibre le jeu.</p>
+        <p lang="en">These simulated players measure how long a run lasts, and check that no purchase is always the best. This is how I balance the game.</p>
+      </div>
+    </section>
+
+    <section class="part words">
+      <h2 data-en="The hard part: a minute of frozen page">Le plus dur : une minute de page figée</h2>
+      <div class="text">
+        <p lang="fr">J'ai préparé une version pour navigateur. Elle tournait à 60 images par seconde, mais il fallait d'abord attendre 62 secondes devant une page bloquée.</p>
+        <p lang="en">I made a version for browsers. It ran at 60 frames per second, but only after 62 seconds in front of a frozen page.</p>
+        <p lang="fr">Le coupable : les shaders, ces petits programmes qui tournent sur la carte graphique. Sous Windows, Chrome met environ deux secondes à traduire chacun des plus gros, et le moteur les demandait un par un.</p>
+        <p lang="en">The culprit was the shaders, the small programs that run on the graphics card. On Windows, Chrome takes about two seconds to translate each of the biggest ones, and the engine asked for them one by one.</p>
+        <p lang="fr">La page de chargement les demande maintenant tous à la fois, avant le jeu. Le navigateur les traduit en parallèle et les garde en mémoire, puis le moteur les trouve prêts. La première visite prend 24 secondes sur mon ordinateur, avec une vraie barre de progression, et les suivantes 6.</p>
+        <p lang="en">The loading page now asks for all of them at once, before the game. The browser translates them in parallel and keeps them, then the engine finds them ready. The first visit takes 24 seconds on my computer, with a real progress bar, and the next ones 6.</p>
+      </div>
+    </section>
+
+    <p class="legal" data-en="This game talks about addiction, coma and death. The products are invented. © 2026 Adrien Lombardin, all rights reserved. In France, 39 89 helps to stop smoking, and 31 14 answers day and night in case of psychological distress.">Ce jeu parle d'addiction, de coma et de mort. Les produits sont inventés. © 2026 Adrien Lombardin, tous droits réservés. Tabac Info Service : 39 89. Souffrance psychique : 31 14, jour et nuit.</p>
+  </main>
+
+  <a class="next web-clue" href="../web-clue/"><span data-en="Next project">Projet suivant</span><strong><img class="icon" src="../images/icon-web-clue.svg" width="512" height="512" alt="">Web Clue</strong></a>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The smoke of a cigarette becomes a heartbeat, then a flat line -->
+  <rect width="512" height="512" rx="116" fill="#17100f"/>
+  <path d="M396 332V262h-46l-32-124-50 190-34-96-22 30H76" fill="none" stroke="#5fae6b" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="76" y="352" width="96" height="60" fill="#c78a4a"/>
+  <rect x="172" y="352" width="200" height="60" fill="#e9ddbd"/>
+  <rect x="372" y="352" width="48" height="60" fill="#bf3320"/>
+</svg>

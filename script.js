@@ -1,9 +1,10 @@
 // The Markov chain of the first screen: a token goes from project to project.
 // The next state only depends on the current one, with these probabilities.
 const CHAIN = {
-  'web-clue': { kairos: 0.5, chainlab: 0.5 },
-  kairos: { 'web-clue': 0.6, chainlab: 0.4 },
-  chainlab: { 'web-clue': 0.7, kairos: 0.3 },
+  'web-clue': { kairos: 0.6, 'last-breath': 0.4 },
+  kairos: { 'web-clue': 0.5, chainlab: 0.5 },
+  chainlab: { kairos: 0.3, 'last-breath': 0.7 },
+  'last-breath': { chainlab: 0.4, 'web-clue': 0.6 },
 };
 const PAUSE = 1300; // ms on a state
 const MOVE = 900; // ms along an arrow
