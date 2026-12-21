@@ -6,13 +6,13 @@
   <title data-en="Adrien Lombardin, computer science engineering student">Adrien Lombardin, étudiant ingénieur en informatique</title>
   <meta name="description" content="Trois projets à regarder : un jeu d'enquête en ligne, une application de révision et un analyseur de chaînes de Markov.">
   <meta property="og:title" content="Adrien Lombardin">
-  <meta property="og:description" content="Un jeu d'enquête en ligne, une application de révision, un analyseur de chaînes de Markov et un jeu narratif.">
+  <meta property="og:description" content="Un jeu d'enquête en ligne, une application de révision, un analyseur de chaînes de Markov, un jeu narratif et un Codenames jusqu'à 8 équipes.">
   <meta property="og:image" content="https://reaperuhc.github.io/images/web-clue.webp">
   <meta property="og:type" content="website">
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="site.js?v=4"></script>
-  <link rel="stylesheet" href="style.css?v=4">
+  <script src="site.js?v=5"></script>
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <nav class="top"><div class="languages"></div></nav>
@@ -28,35 +28,40 @@
 
     <figure class="chain">
       <!-- The numbers are the probabilities used by script.js -->
-      <svg viewBox="0 0 440 400" role="group" aria-label="Quatre projets reliés par des flèches" data-en-aria-label="Four projects joined by arrows">
+      <svg viewBox="0 0 440 420" role="group" aria-label="Cinq projets reliés par des flèches" data-en-aria-label="Five projects joined by arrows">
         <defs>
           <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker>
         </defs>
         <g class="arrows">
-          <path id="web-clue-kairos" d="M153 64 Q220 42 287 62"/>
-          <path id="kairos-web-clue" d="M287 96 Q220 118 153 98"/>
-          <path id="kairos-chainlab" d="M358 133 Q380 200 360 263"/>
-          <path id="chainlab-kairos" d="M322 267 Q300 200 320 137"/>
-          <path id="chainlab-last-breath" d="M287 336 Q220 358 153 338"/>
-          <path id="last-breath-chainlab" d="M153 304 Q220 282 287 302"/>
-          <path id="last-breath-web-clue" d="M82 267 Q60 200 80 137"/>
-          <path id="web-clue-last-breath" d="M118 133 Q140 200 120 263"/>
+          <path id="web-clue-kairos" d="M273 82 Q317 88 335 127"/>
+          <path id="web-clue-codenames" d="M184 106 Q165 146 123 151"/>
+          <path id="kairos-web-clue" d="M319 152 Q275 146 257 108"/>
+          <path id="kairos-chainlab" d="M369 230 Q377 273 346 302"/>
+          <path id="chainlab-kairos" d="M317 294 Q309 251 340 222"/>
+          <path id="chainlab-last-breath" d="M259 366 Q220 387 183 366"/>
+          <path id="last-breath-chainlab" d="M181 336 Q220 315 257 336"/>
+          <path id="last-breath-codenames" d="M95 304 Q63 273 71 231"/>
+          <path id="codenames-last-breath" d="M99 220 Q131 251 123 293"/>
+          <path id="codenames-web-clue" d="M104 128 Q123 88 165 83"/>
         </g>
         <g class="odds" aria-hidden="true">
-          <text x="220" y="42" data-en="0.6">0,6</text>
-          <text x="220" y="127" data-en="0.5">0,5</text>
-          <text x="388" y="205" data-en="0.5">0,5</text>
-          <text x="292" y="205" data-en="0.3">0,3</text>
-          <text x="220" y="367" data-en="0.7">0,7</text>
-          <text x="220" y="282" data-en="0.4">0,4</text>
-          <text x="52" y="205" data-en="0.6">0,6</text>
-          <text x="148" y="205" data-en="0.4">0,4</text>
+          <text x="322" y="87" data-en="0.6">0,6</text>
+          <text x="170" y="158" data-en="0.4">0,4</text>
+          <text x="270" y="158" data-en="0.5">0,5</text>
+          <text x="385" y="281" data-en="0.5">0,5</text>
+          <text x="301" y="253" data-en="0.3">0,3</text>
+          <text x="220" y="400" data-en="0.7">0,7</text>
+          <text x="220" y="312" data-en="0.4">0,4</text>
+          <text x="55" y="281" data-en="0.6">0,6</text>
+          <text x="139" y="253" data-en="0.3">0,3</text>
+          <text x="118" y="87" data-en="0.7">0,7</text>
         </g>
-        <a href="web-clue/" class="state web-clue"><circle cx="100" cy="80" r="52"/><text x="100" y="85">Web Clue</text></a>
-        <a href="kairos/" class="state kairos"><circle cx="340" cy="80" r="52"/><text x="340" y="85">Kairos</text></a>
-        <a href="chainlab/" class="state chainlab"><circle cx="340" cy="320" r="52"/><text x="340" y="325">ChainLab</text></a>
-        <a href="last-breath/" class="state last-breath"><circle cx="100" cy="320" r="52"/><text x="100" y="321">The Last<tspan x="100" dy="21">Breath</tspan></text></a>
-        <circle id="token" class="token" r="7" cx="100" cy="50"/>
+        <a href="web-clue/" class="state web-clue"><circle cx="220" cy="62" r="52"/><text x="220" y="67">Web Clue</text></a>
+        <a href="kairos/" class="state kairos"><circle cx="372" cy="173" r="52"/><text x="372" y="178">Kairos</text></a>
+        <a href="chainlab/" class="state chainlab"><circle cx="314" cy="351" r="52"/><text x="314" y="356">ChainLab</text></a>
+        <a href="last-breath/" class="state last-breath"><circle cx="126" cy="351" r="52"/><text x="126" y="344">The Last<tspan x="126" dy="21">Breath</tspan></text></a>
+        <a href="codenames/" class="state codenames"><circle cx="68" cy="173" r="52"/><text x="68" y="178">Codenames</text></a>
+        <circle id="token" class="token" r="7" cx="220" cy="34"/>
       </svg>
       <figcaption data-en="A Markov chain picks the next project to look at. You can also click.">Une chaîne de Markov choisit le prochain projet à regarder. Vous pouvez aussi cliquer.</figcaption>
     </figure>
@@ -106,11 +111,21 @@
       </div>
       <a href="last-breath/" tabindex="-1"><img src="images/last-breath.webp" width="1280" height="720" loading="lazy" alt="The Last Breath : une pièce sombre remplie de machines, éclairée par une bougie" data-en-alt="The Last Breath: a dark room full of machines, lit by a candle"></a>
     </section>
+    <section class="project codenames" id="codenames">
+      <div class="text">
+        <h2><a href="codenames/"><img class="icon" src="images/icon-codenames.svg" width="512" height="512" alt="">Codenames</a></h2>
+        <p lang="fr">Le jeu d'association de mots, en ligne et en temps réel, jusqu'à 8 équipes. Le plateau grandit avec le nombre d'équipes, et chacun compose son avatar.</p>
+        <p lang="en">The word association game, online and in real time, with up to 8 teams. The board grows with the number of teams, and everyone builds an avatar.</p>
+        <p class="tech">Node.js, Socket.IO, PostgreSQL</p>
+        <p class="links"><a class="main" href="codenames/" data-en="Discover the project">Découvrir le projet</a></p>
+      </div>
+      <a href="codenames/" tabindex="-1"><img src="images/codenames.webp" width="1280" height="720" loading="lazy" alt="Codenames : un plateau de cartes de mots entre trois équipes, bleue, rouge et verte" data-en-alt="Codenames: a board of word cards between three teams, blue, red and green"></a>
+    </section>
   </main>
 
   <footer>
     <p>Adrien Lombardin, 2026. <a href="https://github.com/ReaperUHC/ReaperUHC.github.io" data-en="Code of this site">Code de ce site</a></p>
   </footer>
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

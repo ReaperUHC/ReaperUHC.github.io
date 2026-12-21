@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Codenames, by Adrien Lombardin">Codenames, par Adrien Lombardin</title>
+  <meta name="description" content="Le jeu d'association de mots en ligne, jusqu'à 8 équipes, en vidéos. Node.js, Socket.IO et PostgreSQL.">
+  <meta property="og:title" content="Codenames, jusqu'à 8 équipes">
+  <meta property="og:description" content="Le jeu d'association de mots en ligne, jusqu'à 8 équipes, en vidéos.">
+  <meta property="og:image" content="https://reaperuhc.github.io/images/codenames.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../images/icon-codenames.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site.js?v=5"></script>
+  <link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body class="codenames">
+  <nav class="top"><a href="../">Adrien Lombardin</a><div class="languages"></div></nav>
+
+  <main class="page">
+    <header class="opening">
+      <h1><img class="icon" src="../images/icon-codenames.svg" width="512" height="512" alt="">Codenames</h1>
+      <div>
+        <p class="lead" lang="fr">Le jeu d'association de mots, en ligne et jusqu'à 8 équipes. Un maître-espion fait deviner plusieurs mots avec un seul indice. Ses agents cherchent les cartes de leur équipe, sans toucher l'assassin.</p>
+        <p class="lead" lang="en">The word association game, online and with up to 8 teams. A spymaster gets several words guessed with a single clue. The agents look for the cards of their team, without touching the assassin.</p>
+        <p class="links"><a class="main" href="https://www.linkedin.com/in/adrien-lombardin/" data-en="Ask for a demo">Demander une démo</a></p>
+        <p class="hint" data-en="The game is not online. I show it on request.">Le jeu n'est pas en ligne. Je le montre sur demande.</p>
+      </div>
+    </header>
+
+    <figure class="film">
+      <video src="../videos/codenames.mp4" poster="../images/codenames.webp" width="1280" height="720" controls muted loop playsinline preload="metadata" aria-label="Une partie à trois équipes : le salon, les indices, la discussion de l'équipe, la victoire et le bilan" data-en-aria-label="A game with three teams: the room, the clues, the team chat, the win and the summary"></video>
+      <figcaption data-en="A game with three teams, from the room to the summary. The other players are test programs.">Une partie à trois équipes, du salon au bilan. Les autres joueurs sont des programmes de test.</figcaption>
+    </figure>
+
+    <dl class="facts">
+      <div><dt data-en="My part">Mon rôle</dt><dd data-en="Personal project, made alone.">Projet personnel, fait seul.</dd></div>
+      <div><dt data-en="Built with">Outils</dt><dd>Node.js, Express, Socket.IO, PostgreSQL, OAuth 2</dd></div>
+      <div><dt data-en="Context">Contexte</dt><dd data-en="Made in 2026. Plain JavaScript in the browser, with no framework.">Créé en 2026. JavaScript sans framework dans le navigateur.</dd></div>
+    </dl>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="From 2 to 8 teams">De 2 à 8 équipes</h2>
+        <p lang="fr">Le jeu de société se joue à deux équipes. Ici, le plateau grandit avec leur nombre : 25 cartes à deux, 64 à huit. Chaque équipe garde ainsi 6 à 9 mots à trouver.</p>
+        <p lang="en">The board game is played by two teams. Here, the board grows with their number: 25 cards for two, 64 for eight. Each team thus keeps 6 to 9 words to find.</p>
+        <p lang="fr">Avec plus d'équipes viennent plus d'assassins. Celui qui en touche un élimine son équipe, et les autres continuent.</p>
+        <p lang="en">More teams bring more assassins. Touching one knocks your team out, and the others go on.</p>
+      </div>
+      <video src="../videos/codenames-teams.mp4" poster="../images/codenames-teams.webp" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Le salon passe de 2 à 8 équipes, puis le plateau de 64 cartes est distribué" data-en-aria-label="The room goes from 2 to 8 teams, then the board of 64 cards is dealt"></video>
+    </section>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="Only the spymaster sees the key">Seul le maître-espion voit la grille</h2>
+        <p lang="fr">Le serveur n'envoie jamais la couleur des cartes aux agents. Lire le code de la page ne permet donc pas de tricher.</p>
+        <p lang="en">The server never sends the colour of the cards to the agents. Reading the code of the page is therefore no way to cheat.</p>
+        <p lang="fr">Un indice qui se trouve sur le plateau est refusé. Ensuite, le maître-espion voit ses agents proposer des cartes, avec leur avatar, avant que l'un d'eux en révèle une.</p>
+        <p lang="en">A clue that is on the board is refused. Then the spymaster sees the agents suggest cards, with their avatar, before one of them reveals a card.</p>
+      </div>
+      <video src="../videos/codenames-spymaster.mp4" poster="../images/codenames-spymaster.webp" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Un indice refusé car il est sur le plateau, puis les agents proposent et révèlent des cartes" data-en-aria-label="A clue refused because it is on the board, then the agents suggest and reveal cards"></video>
+    </section>
+
+    <section class="part">
+      <div class="text">
+        <h2 data-en="A profile of your own">Un profil à soi</h2>
+        <p lang="fr">Chacun compose son avatar et choisit le style des cartes. Certains éléments se débloquent en jouant.</p>
+        <p lang="en">Everyone builds an avatar and picks a style for the cards. Some items unlock by playing.</p>
+        <p lang="fr">Un compte Discord ou Google, facultatif, garde le profil et les statistiques. Il ne contient ni e-mail ni mot de passe, et la base ne garde que l'empreinte du cookie de connexion.</p>
+        <p lang="en">An optional Discord or Google account keeps the profile and the statistics. It holds no e-mail and no password, and the database only keeps a fingerprint of the login cookie.</p>
+      </div>
+      <video src="../videos/codenames-profile.mp4" poster="../images/codenames-profile.webp" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="L'avatar change de fond, de peau, de chapeau et d'yeux, puis le style des cartes" data-en-aria-label="The avatar changes background, skin, hat and eyes, then the style of the cards"></video>
+    </section>
+
+    <section class="part words">
+      <h2 data-en="A server that trusts no one">Un serveur qui ne fait confiance à personne</h2>
+      <div class="text">
+        <p lang="fr">Chaque message d'un joueur peut être faux. Le serveur vérifie donc tout : le tour, le rôle, la carte. Un message mal formé renvoie une erreur au lieu d'arrêter la partie, et un joueur ne peut pas en envoyer plus de 40 en 5 secondes.</p>
+        <p lang="en">Any message from a player can be wrong. So the server checks everything: the turn, the role, the card. A malformed message returns an error instead of stopping the game, and a player cannot send more than 40 of them in 5 seconds.</p>
+        <p lang="fr">Recharger la page ne fait pas perdre sa place : chaque onglet garde un jeton, et le serveur attend quelques secondes avant de retirer un joueur déconnecté.</p>
+        <p lang="en">Reloading the page does not lose your seat: each tab keeps a token, and the server waits a few seconds before removing a player who left.</p>
+      </div>
+    </section>
+
+    <section class="part words">
+      <h2 data-en="Games played by programs">Des parties jouées par des programmes</h2>
+      <div class="text">
+        <p lang="fr">Les règles sont dans un fichier à part, sans réseau. 25 tests automatiques les vérifient, avec les comptes et la connexion.</p>
+        <p lang="en">The rules live in their own file, with no network. 25 automated tests check them, along with the accounts and the login.</p>
+        <p lang="fr">Ensuite, un programme ouvre jusqu'à 17 navigateurs et joue des parties entières, de 2 à 8 équipes. Il mesure aussi si chaque mot tient dans sa carte, du téléphone au grand écran. Les vidéos de cette page ont été tournées de la même façon.</p>
+        <p lang="en">Then a program opens up to 17 browsers and plays whole games, from 2 to 8 teams. It also checks that each word fits in its card, from phones to large screens. The videos on this page were filmed the same way.</p>
+      </div>
+    </section>
+
+    <p class="legal" data-en="Unofficial fan project. Codenames is a game by Vlaada Chvátil, published by Czech Games Edition. © 2026 Adrien Lombardin for this version.">Projet de fan non officiel. Codenames est un jeu de Vlaada Chvátil, édité par Czech Games Edition. © 2026 Adrien Lombardin pour cette version.</p>
+  </main>
+
+  <a class="next web-clue" href="../web-clue/"><span data-en="Next project">Projet suivant</span><strong><img class="icon" src="../images/icon-web-clue.svg" width="512" height="512" alt="">Web Clue</strong></a>
+</body>
+</html>

@@ -15,6 +15,7 @@
   --blue: #6e9df2;
   --green: #6cc083;
   --red: #e58a72;
+  --violet: #a993ec;
   --on-colour: #17203a;
 }
 
@@ -31,6 +32,7 @@
 .kairos { --colour: var(--blue); }
 .chainlab { --colour: var(--green); }
 .last-breath { --colour: var(--red); }
+.codenames { --colour: var(--violet); }
 
 * { box-sizing: border-box; }
 
@@ -87,6 +89,7 @@ marker path { fill: var(--soft); }
 .state { cursor: pointer; }
 .state circle { fill: var(--colour); stroke: var(--background); stroke-width: 4; transition: stroke 0.2s; }
 .state text { fill: var(--on-colour); font-size: 18px; font-weight: 650; text-anchor: middle; }
+.state.codenames text { font-size: 15px; letter-spacing: -0.02em; }
 .state:hover circle, .state:focus-visible circle, .state.current circle { stroke: var(--ink); }
 .state:focus-visible { outline: none; }
 .token { fill: var(--ink); stroke: var(--background); stroke-width: 2; pointer-events: none; }
