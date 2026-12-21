@@ -61,6 +61,7 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 }
 .intro { display: grid; gap: 28px; }
 .intro p { font-size: 1.35rem; line-height: 1.45; max-width: 25em; }
+.intro .subtitle { margin-top: -8px; font-size: 1.6rem; font-weight: 650; line-height: 1.25; text-wrap: balance; }
 
 /* Top of every page */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }

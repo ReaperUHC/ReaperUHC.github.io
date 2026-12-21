@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript, with no build step. To see it, run `python -m ht
 
 Each project has an icon, `images/icon-<project>.svg`, also used for its browser tab.
 
-The pages load `style.css?v=2`, `site.js?v=2` and `script.js?v=2`. After a change in one of these files, raise the number in the four pages: browsers keep the old file for ten minutes otherwise.
+The pages load `style.css?v=3`, `site.js?v=3` and `script.js?v=3`. After a change in one of these files, raise the number in the four pages: browsers keep the old file for ten minutes otherwise.
 
 ## Languages
 
