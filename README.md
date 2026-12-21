@@ -12,6 +12,8 @@ Plain HTML, CSS and JavaScript, with no build step. To see it, run `python -m ht
 
 Each project has an icon, `images/icon-<project>.svg`, also used for its browser tab.
 
+The pages load `style.css?v=2`, `site.js?v=2` and `script.js?v=2`. After a change in one of these files, raise the number in the four pages: browsers keep the old file for ten minutes otherwise.
+
 ## Languages
 
 The pages are in French and English. Both texts are in the HTML, and `site.js` picks one from the last choice of the visitor or from the browser settings. Add `?lang=en` or `?lang=fr` to a link to choose for them.
